@@ -18,4 +18,4 @@ Remote mappings vary by firmware. System-wide shortcuts may need manual accessib
 
 ## Optional computer remote
 
-Install androidtvremote2 in a Python virtual environment. Run `python3 remote/pair.py HOST` and enter the code shown on the TV locally. It stores a private key and certificate beside the script. Pairing also tests a volume step and attempts to restore it. Check the volume afterward. The optional `python3 remote/focus-motion.py HOST` moves focus left and right, so run it only on Home. Never share the pairing files.
+Install androidtvremote2 in a Python virtual environment. Run `python3 tools/remote/pair.py HOST` and enter the code shown on the TV locally. It stores a private key and certificate beside the script. Pairing also tests a volume step and attempts to restore it. Check the volume afterward. The optional `python3 tools/remote/focus-motion.py HOST` moves focus left and right, so run it only on Home. Never share the pairing files.

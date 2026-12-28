@@ -8,7 +8,7 @@ from androidtvremote2 import AndroidTVRemote
 async def main():
     folder = Path(__file__).resolve().parent
     remote = AndroidTVRemote(
-        "OnePlus TV Remote", str(folder / "remote-cert.pem"),
+        "Zephyr TV Remote", str(folder / "remote-cert.pem"),
         str(folder / "remote-key.pem"), sys.argv[1], enable_ime=False,
     )
     await asyncio.wait_for(remote.async_connect(), 10)

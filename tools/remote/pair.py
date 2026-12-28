@@ -12,7 +12,7 @@ async def main():
     os.umask(0o077)
     directory = Path(__file__).resolve().parent
     remote = AndroidTVRemote(
-        "OnePlus TV Remote", str(directory / "remote-cert.pem"),
+        "Zephyr TV Remote", str(directory / "remote-cert.pem"),
         str(directory / "remote-key.pem"), host, enable_ime=False,
     )
     needs_pairing = await remote.async_generate_cert_if_missing()

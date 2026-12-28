@@ -1,56 +1,66 @@
-# OnePlus TV
+# Zephyr TV
 
-A custom Android TV home screen, live TV, local streaming and reversible cleanup in one repository.
+**A home screen, live TV and local streaming for Android TV.**
 
-**[Download the source](https://github.com/yuvarajsivah-1993/oneplus-tv/archive/refs/heads/main.zip)** · [Setup and restore](docs/setup.md) · [Assisted setup](PROMPT.md) · [Remote controls](docs/remote.md) · [Build and test](docs/development.md) · [Contribute](CONTRIBUTING.md)
+Pin the apps you use most, browse live channels with your remote and play a movie straight from your Mac. Install the three apps together or choose only the ones you want.
 
-## What you can do
+[![Checks](https://github.com/yuvarajsivah-1993/zephyr-tv/actions/workflows/checks.yml/badge.svg)](https://github.com/yuvarajsivah-1993/zephyr-tv/actions/workflows/checks.yml)
 
-| Component | Features |
+[Download source](https://github.com/yuvarajsivah-1993/zephyr-tv/archive/refs/heads/main.zip) · [Castroom downloads](https://github.com/yuvarajsivah-1993/zephyr-tv/releases/tag/castroom-v1.3.0) · [Install and restore](docs/setup.md) · [Remote guide](docs/remote.md) · [Build from source](docs/development.md)
+
+## Choose your apps
+
+| App | What you can do |
 | --- | --- |
-| [Zephyr](launcher/) | Start on a lightweight dock, pin apps, navigate folders, browse recent apps, switch apps, adjust sound, manage sleep and open the control centre. |
-| [JioTV+](jiotv/) | Browse a guide, search channels, save favourites and watch live TV with your own eligible account. |
-| [Castroom](castroom/) | Stream movies, present photo slideshows or mirror a Mac window or display with optional stereo audio. Includes the Android TV receiver and Mac, iPhone and iPad sender sources. |
-| [TV setup](tools/tv.py) | Identify the device, check installed apps, preview a cleanup plan and restore changes saved by this tool. |
-| [Remote utilities](remote/) | Pair a computer to the TV and test directional navigation. |
+| [Zephyr Home](apps/launcher/) | Start on a lightweight dock. Organize apps into folders, switch between recent apps and open the control centre for sound, sleep and device settings. |
+| [Castroom](apps/castroom/) | Stream videos and slideshows from a Mac, iPhone or iPad. Mirror a Mac window or display with optional stereo audio. |
+| [JioTV+](apps/jiotv/) | Browse the programme guide, find channels and save favourites with your own eligible account. |
 
-The launcher puts Castroom and JioTV+ first on a fresh dock and opens both from the control centre when installed. The three Android apps have separate package identities so you can update one at a time. A saved dock or theme can override the initial order.
+On a fresh setup, Zephyr puts Castroom and JioTV+ first in the dock when installed. You can also open them from the control centre. Each app updates independently.
 
-## Quick start
+## Get started
 
-Start with a read-only check. Enable Android debugging on the TV, use a trusted local network and approve the connection on the TV. Install Android platform tools and Python 3.9 or newer on your computer.
+You need a computer with Python 3.9+, Android platform tools and a TV authorized for debugging. Connect the TV over USB or use the debugging address and port shown on the TV.
 
 ```sh
-git clone https://github.com/yuvarajsivah-1993/oneplus-tv.git
-cd oneplus-tv
+git clone https://github.com/yuvarajsivah-1993/zephyr-tv.git
+cd zephyr-tv
 adb devices
-# For network debugging, connect using the address and port shown on the TV.
-# adb connect HOST:PORT
+```
+
+Replace `SERIAL` with the TV identifier from that list. Start with a read-only check.
+
+```sh
 python3 tools/tv.py SERIAL audit
 ```
 
-Replace SERIAL with the exact entry from adb devices. The [build guide](docs/development.md) covers JDK 17, Go 1.26 and Android SDK 34. With those installed, build and preview the installation.
+Follow the [build guide](docs/development.md) to set up JDK 17, Go 1.26 and Android SDK 34. Then build the APKs and preview the installation.
 
 ```sh
 bash build.sh
 python3 tools/tv.py SERIAL install
 ```
 
-Add `--apply` to install. [Try the launcher before switching Home](docs/setup.md). Cleanup is optional and requires a separate command. No setup step silently uninstalls apps, disables the factory launcher or grants accessibility access.
+Add `--apply` to install. The [setup guide](docs/setup.md) explains how to try Zephyr before making it Home, disable selected optional apps and restore your previous setup. Cleanup is a separate choice. The factory launcher stays installed.
 
 ## Compatibility
 
-| Device | Support |
+| Feature | Requirements |
 | --- | --- |
-| OnePlus Y1S C00, Cebu, Android 11 | Device profile for Home and optional cleanup. Read-only audit verified on hardware. |
-| Other Android TVs | Audit available. APK compatibility varies. Home changes and cleanup are blocked. |
-| JioTV+ | Current native build requires 32-bit ARM support. Requires your own sign-in and access to the service. |
-| Castroom | Android TV 8+, macOS 12+ for files, macOS 14+ for mirroring, iOS 17+ for the mobile sender. |
+| Home switching and reversible cleanup | OnePlus Y1S C00, Cebu, Android 11. Other TVs can run the audit. |
+| Live TV | Android TV 8+ with 32-bit ARM support and a valid account. |
+| Media sharing | Android TV 8+, macOS 12+ or an iOS 17+ sender built with Xcode. |
+| Screen mirroring | macOS 14+ and a matching receiver. Targets up to 1080p at 30 fps. |
 
-The individual apps have been used on a OnePlus TV. The combined source build and new launcher shortcuts still need a fresh hardware run. Mirroring targets up to 1080p at 30 fps. We observed audio buffering on Wi-Fi. Use direct file playback for movies. Keep the sender awake and use a trusted LAN because local streaming is unencrypted.
+The individual apps have run on a OnePlus TV. The combined build and new control centre shortcuts still need a hardware test. Mirroring can experience audio delays on Wi-Fi. For movies, choose the file directly. Local streams are unencrypted, so use a trusted network.
 
-## Help and participation
+## Explore the project
 
-[Report an issue](https://github.com/yuvarajsivah-1993/oneplus-tv/issues/new/choose) · [Security](SECURITY.md) · [License](LICENSE) · [Component notices](NOTICE.md)
+- [Apps](apps/) contains the launcher, receiver, senders and live TV player.
+- [Tools](tools/) contains device setup, cleanup, rollback and computer remote utilities.
+- [Guides](docs/) covers installation, assisted setup, controls and development.
+- [Tests](tests/) checks device safeguards and integration without changing a TV.
 
-This is an independent community project. It does not include subscriptions, account credentials or channel content. Product names belong to their respective owners.
+[Contribute](CONTRIBUTING.md) · [Report a problem](https://github.com/yuvarajsivah-1993/zephyr-tv/issues/new/choose) · [Security](SECURITY.md) · [License](LICENSE) · [Component notices](NOTICE.md)
+
+Zephyr TV is an independent community project. No subscriptions, credentials or channel content are included.

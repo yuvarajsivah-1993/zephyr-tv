@@ -2,9 +2,9 @@
 
 Stream movies, share photo slideshows, or mirror a Mac window to Android TV over your home network. Pick files on the sender or let someone choose a title with the TV remote. The TV streams the media without keeping a movie library.
 
-**[Published builds and checksums](https://github.com/yuvarajsivah-1993/Castroom/releases/latest)** · [Walkthrough](docs/walkthrough.mp4)
+**[Published builds and checksums](https://github.com/yuvarajsivah-1993/zephyr-tv/releases/tag/castroom-v1.3.0)** · [Walkthrough](docs/walkthrough.mp4)
 
-Install **both** the [Mac app](https://github.com/yuvarajsivah-1993/Castroom/releases/download/v1.3.0/Castroom-1.3.dmg) and [TV receiver](https://github.com/yuvarajsivah-1993/Castroom/releases/download/v1.3.0/Castroom.apk) at version 1.3 for mirroring with audio. The [complete bundle](https://github.com/yuvarajsivah-1993/Castroom/releases/download/v1.3.0/Castroom-1.3-bundle.zip) includes both apps and the illustrated guide.
+Install **both** the [Mac app](https://github.com/yuvarajsivah-1993/zephyr-tv/releases/download/castroom-v1.3.0/Castroom-1.3.dmg) and [TV receiver](https://github.com/yuvarajsivah-1993/zephyr-tv/releases/download/castroom-v1.3.0/Castroom.apk) at version 1.3 for mirroring with audio. The [complete bundle](https://github.com/yuvarajsivah-1993/zephyr-tv/releases/download/castroom-v1.3.0/Castroom-1.3-bundle.zip) includes both apps and the illustrated guide.
 
 ![TV playback controls with a sample video](docs/screenshots/player.png)
 

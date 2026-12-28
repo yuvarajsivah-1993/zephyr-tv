@@ -95,9 +95,9 @@ class SetupTest(unittest.TestCase):
             self.tv.action("install")
 
     def test_dock_and_receiver(self):
-        config = ElementTree.parse(ROOT / "launcher/app/src/main/res/values/config.xml")
+        config = ElementTree.parse(ROOT / "apps/launcher/app/src/main/res/values/config.xml")
         dock = config.findall(".//string-array[@name='dock_apps']/item")
         self.assertEqual([i.text for i in dock[:2]], [APPS[k][1] for k in ("castroom", "jiotv")])
-        page = ROOT / "jiotv/server/web/static/tv/index.html"
+        page = ROOT / "apps/jiotv/server/web/static/tv/index.html"
         self.assertIn("/static/tv/tv.js", page.read_text())
         self.assertNotIn("lg.js", page.read_text())
