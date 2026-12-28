@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="launcher_tile_radius">19dp</dimen>
+    <dimen name="launcher_panel_radius">30dp</dimen>
+    <dimen name="launcher_control_radius">16dp</dimen>
+    <dimen name="launcher_pill_radius">100dp</dimen>
+</resources>

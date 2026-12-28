@@ -1,0 +1,17 @@
+name: Checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: jiotv/server/go.mod
+          cache-dependency-path: jiotv/server/go.sum
+      - run: python3 -m unittest discover -s tests
+      - run: node --check jiotv/server/web/static/tv/tv.js
+      - run: go test ./...
+        working-directory: jiotv/server

@@ -1,0 +1,4 @@
+{
+  "_help": "OPTIONAL. Pin channels to the numbers you want, like a real DTH box. Keys can be a channel_id or the exact channel name in lower case. Example: { \"star plus hd\": 101, \"154\": 102 }. Channels not listed get the next free number automatically.",
+  "_example_only": { "star plus hd": 101 }
+}

@@ -1,0 +1,8 @@
+<resources>
+    <style name="Theme.TV" parent="@android:style/Theme.Material.NoActionBar.Fullscreen">
+        <item name="android:windowBackground">@color/background</item>
+        <item name="android:colorAccent">@color/accent</item>
+    </style>
+    <color name="background">#07090F</color>
+    <color name="accent">#FF7A3D</color>
+</resources>

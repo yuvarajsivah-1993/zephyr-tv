@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="manifest" href="/static/manifest.json">
+    <title>{{ .Title }}</title>
+    <script>
+      // Boot straight into the DTH-style TV interface (skips the grid flash).
+      (function () {
+        try {
+          var p = new URLSearchParams(location.search);
+          if (p.get("browse") || p.get("grid") || p.get("search") || p.get("category") || p.get("language")) return;
+          if (localStorage.getItem("jiotv_stb_autoplay_v1") === "false") return;
+          if (localStorage.getItem("tv_ui_ok") === "1") location.replace("/static/tv/index.html");
+        } catch (e) {}
+      })();
+    </script>
+    {{ template "styling" . }}
+  </head>
+
+  <body class="flex flex-col min-h-screen">
+    {{ template "navbar" . }}
+    {{if .PremiumProviders}}
+    <div class="container mx-auto p-4">
+      <h2 class="text-2xl font-bold mb-2">Premium providers</h2>
+      <p class="text-sm text-gray-500 mb-3">Detected from your active Jio plans.</p>
+      <div class="flex flex-wrap gap-2">
+        {{range $provider := .PremiumProviders}}
+        {{if $provider.ProviderID}}
+        <a href="/premium/providers/{{$provider.ProviderID}}/watch" class="btn btn-outline btn-primary rounded-xl">
+          {{$provider.Name}}
+        </a>
+        {{else if $provider.URL}}
+        <a href="{{$provider.URL}}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-primary rounded-xl">
+          {{$provider.Name}}
+        </a>
+        {{else}}
+        <a href="/premium/providers/{{$provider.ID}}/watch" class="btn btn-outline btn-primary rounded-xl">
+          {{$provider.Name}}
+        </a>
+        {{end}}
+        {{end}}
+      </div>
+    </div>
+    {{end}}
+    <div class="container mx-auto flex-grow">{{ template "channel_list" . }}</div>
+    {{ template "login_dialog" . }}
+    <script src="/static/internal/utils.js"></script>
+    <script src="/static/internal/index.js"></script>
+    <script src="/static/internal/common.js"></script>
+    <script src="/static/internal/stb.js"></script>
+    <script src="/static/internal/remote.js"></script>
+    {{ template "footer" . }}
+  </body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>JioTV+</title>
+<link rel="stylesheet" href="/static/tv/tv.css?v=78" />
+</head>
+<body>
+
+<!-- Centre status: loading, channel unavailable, asleep -->
+<div id="status" class="hidden">
+  <div class="spin"></div>
+  <div id="status-title"></div>
+  <div id="status-sub"></div>
+</div>
+
+<!-- Number typed on a remote that has number keys -->
+<div id="entry" class="hidden">
+  <div id="e-digits"></div>
+  <div id="e-preview"></div>
+</div>
+
+<!-- Watching: channel information -->
+<section id="bar" class="hidden">
+  <div class="bar-row">
+    <div class="logo logo-l"><img id="b-logo" alt="" /></div>
+    <div class="bar-main">
+      <div class="bar-ch"><b id="b-num"></b><span id="b-name"></span><span id="b-meta"></span></div>
+      <div class="bar-now" id="b-now"></div>
+      <div class="bar-line">
+        <span id="b-start"></span>
+        <div class="track"><div id="b-fill"></div></div>
+        <span id="b-end"></span>
+      </div>
+      <div class="bar-next" id="b-next"></div>
+    </div>
+    <div class="bar-side"><div id="b-clock"></div><div class="live"><i></i>LIVE</div></div>
+  </div>
+  <div id="b-hint" class="hint">Up / Down: <b id="b-list"></b> &nbsp;·&nbsp; Left: all channels &nbsp;·&nbsp; Right: menu</div>
+</section>
+
+<!-- Channel guide -->
+<section id="guide" class="hidden">
+  <!-- The solid background, in four plain blocks around the window the video shows through -->
+  <div id="g-bg"><i></i><i></i><i></i><i></i><b></b></div>
+  <nav id="rail"><div id="rail-in"></div></nav>
+  <div id="find" class="hidden">
+    <div id="f-q"></div>
+    <div id="f-pad"></div>
+  </div>
+  <div id="mid">
+    <header><h1 id="g-title"></h1><span id="g-count"></span><span id="g-clock"></span></header>
+    <div id="chips"><div id="chips-in"></div></div>
+    <div id="rows"></div>
+    <div id="g-empty" class="hidden"></div>
+  </div>
+  <!-- The channel being watched keeps playing in this window while you browse -->
+  <div id="vid"><div class="logo logo-l"><img id="v-logo" alt="" /></div></div>
+  <div id="v-cap"></div>
+  <aside id="detail">
+    <div class="d-head">
+      <div class="logo"><img id="d-logo" alt="" /></div>
+      <div class="d-who"><div id="d-name"></div><div id="d-meta"></div></div>
+    </div>
+    <div id="d-now"></div>
+    <div id="d-time"></div>
+    <div class="track"><div id="d-fill"></div></div>
+    <div id="d-desc"></div>
+    <div id="d-acts"></div>
+    <div id="d-next"></div>
+  </aside>
+</section>
+
+<!-- Side sheet: audio, settings, confirmations -->
+<div id="sheet" class="hidden">
+  <div class="sheet-box">
+    <h2 id="s-title"></h2>
+    <p id="s-text"></p>
+    <div id="s-view"><div id="s-rows"></div></div>
+  </div>
+</div>
+
+<!-- Go to channel number -->
+<div id="goto" class="hidden">
+  <div class="goto-box">
+    <h2>Go to channel</h2>
+    <div id="n-digits"></div>
+    <div id="n-preview"></div>
+    <div id="n-pad" class="pad"></div>
+  </div>
+</div>
+
+<!-- Sign in -->
+<section id="login" class="hidden">
+  <div class="lg-left">
+    <img class="brand" src="/static/tv/logo.svg?v=1" alt="Jio tv+" />
+    <h1 id="lg-title"></h1>
+    <p id="lg-sub"></p>
+    <div id="lg-field"></div>
+    <div id="lg-msg"></div>
+    <div id="lg-acts"></div>
+  </div>
+  <div id="lg-pad" class="pad"></div>
+</section>
+
+<!-- Starting up -->
+<section id="splash">
+  <img class="brand" src="/static/tv/logo.svg?v=1" alt="Jio tv+" />
+  <div class="spin"></div>
+  <div id="sp-text"></div>
+</section>
+
+<div id="toast" class="hidden"></div>
+
+<script src="/static/tv/tv.js?v=78"></script>
+</body>
+</html>

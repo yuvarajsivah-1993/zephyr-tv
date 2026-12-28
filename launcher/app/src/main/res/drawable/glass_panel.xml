@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dropdowns and menus (Inputs, the tile menu, folders): the dark glass of the island and control centre. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient android:angle="270" android:startColor="#EB1C2431" android:endColor="#F00D121B" />
+            <stroke android:width="1dp" android:color="#33FFFFFF" />
+            <corners android:radius="@dimen/launcher_panel_radius" />
+        </shape>
+    </item>
+</layer-list>

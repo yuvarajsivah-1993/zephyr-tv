@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/tv_content_banner"
+    android:layout_width="540dp"
+    android:layout_height="wrap_content"
+    android:layout_gravity="bottom|start"
+    android:layout_marginStart="70dp"
+    android:layout_marginBottom="170dp"
+    android:orientation="vertical"
+    android:visibility="gone">
+
+    <!-- The title, facts and synopsis fade in together when the card changes. -->
+    <LinearLayout
+        android:id="@+id/tv_content_details"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tv_content_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:fontFamily="@string/font_medium"
+            android:singleLine="true"
+            android:shadowColor="#DD070D17"
+            android:shadowRadius="9"
+            android:textColor="#FFFFFF"
+            android:textSize="32sp" />
+
+        <TextView
+            android:id="@+id/tv_content_facts"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:ellipsize="end"
+            android:fontFamily="@string/font_medium"
+            android:shadowColor="#DD070D17"
+            android:shadowRadius="7"
+            android:singleLine="true"
+            android:textColor="#D9FFFFFF"
+            android:textSize="14sp"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/tv_content_synopsis"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:ellipsize="end"
+            android:fontFamily="@string/font_body"
+            android:lineSpacingExtra="2dp"
+            android:maxLines="2"
+            android:shadowColor="#EE070D17"
+            android:shadowRadius="8"
+            android:textColor="#E6FFFFFF"
+            android:textSize="15sp"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <!-- The carousel's slim bars: TvContentHome moves them to the screen, centred above the dock. -->
+    <LinearLayout
+        android:id="@+id/tv_content_dots"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:importantForAccessibility="no"
+        android:orientation="horizontal"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/tv_content_open"
+        style="@style/TopButton"
+        android:layout_marginStart="0dp"
+        android:layout_marginTop="16dp"
+        android:text="@string/tv_content_open" />
+
+</LinearLayout>

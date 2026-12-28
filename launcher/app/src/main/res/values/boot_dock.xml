@@ -1,0 +1,4 @@
+<resources>
+    <string name="boot_select">Starting TV…  Choose an app and press OK to open it when ready.</string>
+    <string name="boot_queued">Opening when ready…  Press Back to cancel.</string>
+</resources>

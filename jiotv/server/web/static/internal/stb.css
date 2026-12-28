@@ -1,0 +1,673 @@
+/* stb.css — Set-Top Box (DTH) overlays, channel numbering badges & TV focus styles */
+
+/* Channel number badge displayed on channel cards */
+.stb-channel-badge {
+  position: absolute;
+  top: 0.45rem;
+  left: 0.45rem;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.35rem;
+  padding: 0.14rem 0.42rem;
+  border-radius: 9999px;
+  background: rgba(15, 23, 42, 0.88);
+  color: #f8fafc;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+
+[data-theme="light"] .stb-channel-badge {
+  background: rgba(15, 23, 42, 0.9);
+  color: #ffffff;
+}
+
+/* Strong 10-foot TV remote focus ring */
+a.card[data-channel-id]:focus-visible,
+.stb-btn:focus-visible,
+.stb-focus-ring:focus-visible {
+  outline: 3px solid #38bdf8 !important;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.35), 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* Numeric Channel Entry Overlay (top-right, DTH-style) */
+.stb-num-overlay {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.5rem;
+  z-index: 9999;
+  min-width: 11.5rem;
+  max-width: 20rem;
+  padding: 0.85rem 1.2rem;
+  border-radius: 0.9rem;
+  background: rgba(9, 13, 22, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+  color: #f8fafc;
+  opacity: 0;
+  transform: translateY(-8px) scale(0.97);
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.stb-num-overlay.stb-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.stb-num-overlay.stb-error {
+  border-color: rgba(248, 113, 113, 0.7);
+}
+
+.stb-num-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #94a3b8;
+  margin-bottom: 0.15rem;
+}
+
+.stb-num-digits {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 2.35rem;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: 0.12em;
+  color: #38bdf8;
+}
+
+.stb-num-overlay.stb-error .stb-num-digits {
+  color: #f87171;
+}
+
+.stb-num-preview {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.45rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+.stb-num-preview img {
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 0.35rem;
+  object-fit: contain;
+  background: rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+}
+
+.stb-num-hint {
+  margin-top: 0.3rem;
+  font-size: 0.72rem;
+  color: #94a3b8;
+}
+
+/* Bottom DTH Channel Information Overlay (16:9 TV-friendly) */
+.stb-info-overlay {
+  position: fixed;
+  left: 50%;
+  bottom: 1.25rem;
+  transform: translate(-50%, 16px);
+  width: min(94vw, 68rem);
+  z-index: 9990;
+  padding: 1rem 1.35rem;
+  border-radius: 1rem;
+  background: linear-gradient(180deg, rgba(12, 18, 30, 0.9) 0%, rgba(7, 11, 20, 0.95) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  color: #f8fafc;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+.stb-info-overlay.stb-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+}
+
+.stb-info-row {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.stb-info-logo-wrap {
+  width: 4rem;
+  height: 4rem;
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.stb-info-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 0.25rem;
+}
+
+.stb-info-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.stb-info-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 0.25rem;
+}
+
+.stb-info-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.18rem 0.55rem;
+  border-radius: 0.45rem;
+  background: #0284c7;
+  color: #ffffff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.stb-info-channel-name {
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stb-info-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.12rem 0.45rem;
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #e2e8f0;
+}
+
+.stb-info-pill-live {
+  background: rgba(220, 38, 38, 0.22);
+  border-color: rgba(248, 113, 113, 0.6);
+  color: #fca5a5;
+}
+
+.stb-info-now {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #f1f5f9;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stb-info-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 0.2rem;
+  font-size: 0.86rem;
+  color: #cbd5e1;
+}
+
+.stb-info-progress-track {
+  width: 100%;
+  height: 4px;
+  margin-top: 0.45rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+
+.stb-info-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #38bdf8, #0ea5e9);
+  transition: width 300ms ease;
+}
+
+.stb-info-next {
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+  color: #94a3b8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stb-info-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-shrink: 0;
+}
+
+.stb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.65rem 1rem;
+  border-radius: 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.1);
+  color: #f8fafc;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 140ms ease, border-color 140ms ease, transform 120ms ease;
+}
+
+.stb-btn:hover {
+  background: rgba(56, 189, 248, 0.24);
+  border-color: rgba(56, 189, 248, 0.75);
+}
+
+.stb-btn:active {
+  transform: scale(0.97);
+}
+
+.stb-btn:focus {
+  outline: 3px solid #38bdf8;
+  outline-offset: 2px;
+  background: rgba(56, 189, 248, 0.28);
+  border-color: #38bdf8;
+}
+
+/* Mobile / narrow screens */
+@media (max-width: 640px) {
+  .stb-info-overlay {
+    bottom: 0.65rem;
+    padding: 0.75rem 0.9rem;
+    width: 96vw;
+  }
+
+  .stb-info-row {
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .stb-info-logo-wrap {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .stb-info-channel-name {
+    font-size: 1.05rem;
+  }
+
+  .stb-info-now {
+    font-size: 0.92rem;
+  }
+
+  .stb-info-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .stb-btn {
+    flex: 1 1 0;
+    padding: 0.55rem 0.75rem;
+    font-size: 0.85rem;
+  }
+
+  .stb-num-overlay {
+    top: 0.75rem;
+    right: 0.75rem;
+    min-width: 9.5rem;
+    padding: 0.65rem 0.95rem;
+  }
+
+  .stb-num-digits {
+    font-size: 1.85rem;
+  }
+}
+
+/* Floating compact STB Info trigger button on player page */
+.stb-info-trigger-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+/* --- DTH Full-Screen Live TV Playback Mode (default on /play/<id>) --- */
+body.stb-tv-fullscreen {
+  background: #000 !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+body.stb-tv-fullscreen > .navbar,
+body.stb-tv-fullscreen > header,
+body.stb-tv-fullscreen > footer,
+body.stb-tv-fullscreen #epg_parent,
+body.stb-tv-fullscreen #similar_channels_parent,
+body.stb-tv-fullscreen #aspect-43-toggle,
+body.stb-tv-fullscreen #stb-info-toggle-btn {
+  display: none !important;
+}
+
+body.stb-tv-fullscreen #player {
+  position: fixed !important;
+  inset: 0 !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  min-height: 100vh !important;
+  max-width: none !important;
+  aspect-ratio: auto !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  z-index: 100 !important;
+  background: #000 !important;
+}
+
+body.stb-tv-fullscreen #playerIframe {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  border: 0 !important;
+  background: #000 !important;
+}
+
+body.stb-tv-fullscreen .stb-info-overlay {
+  z-index: 9990 !important;
+}
+
+body.stb-tv-fullscreen .stb-num-overlay {
+  z-index: 9999 !important;
+}
+
+/* Subtle top-left click/tap hotspot area when overlay is hidden so mouse users can reveal info bar easily */
+.stb-tv-hotspot {
+  display: none;
+}
+body.stb-tv-fullscreen .stb-tv-hotspot {
+  display: block;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 12vh;
+  z-index: 200;
+  background: transparent;
+  pointer-events: auto;
+}
+
+/* --- DTH Side Channel Menu Drawer (slides over live video from the left) --- */
+.stb-guide-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: min(88vw, 23.5rem);
+  z-index: 9995;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, rgba(9, 13, 22, 0.94) 0%, rgba(6, 9, 16, 0.97) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 16px 0 48px rgba(0, 0, 0, 0.65);
+  color: #f8fafc;
+  transform: translateX(-104%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 220ms ease, opacity 200ms ease;
+}
+
+.stb-guide-drawer.stb-open {
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.stb-guide-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.95rem 1rem 0.65rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stb-guide-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+}
+
+.stb-guide-count {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #94a3b8;
+  margin-left: 0.35rem;
+}
+
+.stb-guide-close {
+  padding: 0.35rem 0.65rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.stb-guide-close:hover,
+.stb-guide-close:focus {
+  outline: 2px solid #38bdf8;
+  background: rgba(56, 189, 248, 0.22);
+}
+
+.stb-guide-search-wrap {
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.stb-guide-search {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+  font-size: 0.92rem;
+  outline: none;
+}
+
+.stb-guide-search::placeholder {
+  color: #94a3b8;
+}
+
+.stb-guide-search:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35);
+}
+
+.stb-guide-list {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 0.45rem 0.55rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.stb-guide-item {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  width: 100%;
+  padding: 0.55rem 0.65rem;
+  border-radius: 0.6rem;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #e2e8f0;
+  text-align: left;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+
+.stb-guide-item:hover,
+.stb-guide-item:focus {
+  outline: none;
+  background: rgba(56, 189, 248, 0.2);
+  border-color: rgba(56, 189, 248, 0.8);
+  color: #ffffff;
+}
+
+.stb-guide-item.stb-current {
+  background: rgba(2, 132, 199, 0.28);
+  border-color: rgba(56, 189, 248, 0.55);
+  color: #ffffff;
+}
+
+.stb-guide-num {
+  flex-shrink: 0;
+  min-width: 2.65rem;
+  padding: 0.16rem 0.42rem;
+  border-radius: 0.4rem;
+  background: rgba(255, 255, 255, 0.12);
+  color: #38bdf8;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.stb-guide-item.stb-current .stb-guide-num {
+  background: #0284c7;
+  color: #ffffff;
+}
+
+.stb-guide-logo {
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 0.45rem;
+  object-fit: contain;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 0.12rem;
+  flex-shrink: 0;
+}
+
+.stb-guide-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 0.94rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stb-guide-hd {
+  flex-shrink: 0;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  padding: 0.1rem 0.35rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #cbd5e1;
+}
+
+.stb-guide-footer {
+  padding: 0.65rem 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.stb-guide-footer-link {
+  flex: 1 1 auto;
+  text-align: center;
+  padding: 0.48rem 0.7rem;
+  border-radius: 0.55rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.07);
+  color: #e2e8f0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.stb-guide-footer-link:hover,
+.stb-guide-footer-link:focus {
+  outline: 2px solid #38bdf8;
+  background: rgba(56, 189, 248, 0.22);
+  color: #ffffff;
+}
+
+.stb-guide-empty {
+  padding: 1.5rem 1rem;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+/* Left-edge hover hotspot to open DTH side channel menu */
+.stb-guide-hotspot {
+  display: none;
+}
+
+body.stb-tv-fullscreen .stb-guide-hotspot {
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 12vh;
+  width: 24px;
+  z-index: 210;
+  background: transparent;
+  pointer-events: auto;
+}
